@@ -46,7 +46,7 @@ async def cek_satu_url(client,url):
         return {
             "url":url,
             "status":resp.status_code,
-            "Latency_ms":ms,
+            "latency_ms":ms,
             "error":None
         }
     except httpx.RequestError as e:
@@ -57,7 +57,7 @@ async def cek_satu_url(client,url):
         return {
             "url":url,
             "status":None,
-            "Latency_ms":ms,
+            "latency_ms":ms,
             "error":error
         }
 # 5. Buat fungsi async `main()` yang:
@@ -79,7 +79,7 @@ async def main():
         results = await asyncio.gather(*tasks)
     with open ("hasil.json", "w", encoding="utf-8") as f:
         json.dump(results, f, indent=2)
-        logger.info("selesai")
+    logger.info("selesai")
 asyncio.run(main()) 
 
     
