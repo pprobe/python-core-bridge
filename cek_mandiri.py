@@ -22,9 +22,11 @@ def main():
 						continue
 					try:
 						res = client.get(x, timeout=timeout_val)
+						logger.info("%s -> %s", x, res.status_code)
 
 					except httpx.RequestError:
 						logger.warning("gagal: %s", x)
+				logger.info("selesai")
 	except FileNotFoundError:
 		logger.warning("file gak ada")
 
