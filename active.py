@@ -40,9 +40,9 @@ async def cek_satu_url(client,url):
         latency = (time.perf_counter() - start) * 1000
         ms = round(latency, 1)
         if resp.status_code == 200:
-            logger.info("berhasil")
+            logger.info("%s -> %s (%s ms)", url, resp.status_code, ms)
         else:
-            logger.warning("gagal")
+            logger.warning("%s -> %s (%s ms)", url, resp.status_code, ms)
         return {
             "url":url,
             "status":resp.status_code,
@@ -53,7 +53,7 @@ async def cek_satu_url(client,url):
         error = type(e).__name__
         latency = (time.perf_counter() - start) * 1000
         ms = round(latency, 1)
-        logger.error("error")
+        logger.error("%s -> %s (%s ms)", url, error, ms)
         return {
             "url":url,
             "status":None,
