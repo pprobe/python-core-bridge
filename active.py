@@ -13,14 +13,19 @@ logger = logging.getLogger(__name__)
 
 def baca_urls(nama_file):
     url = []
-    with open(nama_file, "r", encoding="utf-8") as f:
-        for line in f:
-            urls = line.strip()
-            if not urls:
-                continue
-            url.append(urls)
-            
-        return url
+    try:
+        with open(nama_file, "r", encoding="utf-8") as g:
+            for line in g:
+                urls = line.strip()
+                if not urls:
+                    continue
+                url.append(urls)
+
+    except FileNotFoundError:
+        logger.error("file %s tidak ditemukan", nama_file)
+        return []
+    return url
+
 
 # 4. Buat fungsi async `cek_satu_url(client, url)` yang:
 #    - mencatat waktu mulai (pakai time.perf_counter())
