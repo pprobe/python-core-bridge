@@ -12,19 +12,18 @@ logger = logging.getLogger(__name__)
 #    - mengembalikan list berisi semua URL yang sudah di-strip dan tidak kosong
 
 def baca_urls(nama_file):
-    url = []
+    urls = []
     try:
         with open(nama_file, "r", encoding="utf-8") as g:
             for line in g:
-                urls = line.strip()
-                if not urls:
+                url = line.strip()
+                if not url:
                     continue
-                url.append(urls)
-
+                urls.append(url)
     except FileNotFoundError:
         logger.error("file %s tidak ditemukan", nama_file)
         return []
-    return url
+    return urls
 
 
 # 4. Buat fungsi async `cek_satu_url(client, url)` yang:
